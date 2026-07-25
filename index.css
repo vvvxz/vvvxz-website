@@ -71,6 +71,7 @@ h1 {
 p.description {
   margin: 0px 0px;
   font-family: "courier new";
+  font-size: 0.75em;
 }
 p.date {
   margin: 0;
