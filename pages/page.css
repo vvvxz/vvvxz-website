@@ -77,6 +77,15 @@ a:hover {
 main {
   margin-top: 4rem;
 }
+main.a {
+  text-decoration: underline;
+}
+main.code:hover {
+  animation-name: hoverTitle;
+  animation-timing-function: ease-in;
+  animation-iteration-count: infinite;
+  animation-duration: 8s;
+}
 
 /*Normal header*/
 h1 {
