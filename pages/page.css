@@ -80,11 +80,14 @@ main {
 main.a {
   text-decoration: underline;
 }
-main.code:hover {
+main.code {
   animation-name: hoverTitle;
   animation-timing-function: ease-in;
   animation-iteration-count: infinite;
   animation-duration: 8s;
+}
+main.img {
+  max-width: 100%;
 }
 
 /*Normal header*/
