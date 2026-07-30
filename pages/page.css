@@ -80,12 +80,6 @@ main {
 main.a {
   text-decoration: underline;
 }
-code {
-  animation-name: hoverTitle;
-  animation-timing-function: ease-in;
-  animation-iteration-count: infinite;
-  animation-duration: 8s;
-}
 img {
   max-width: 100%;
 }
