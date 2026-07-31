@@ -77,7 +77,7 @@ a:hover {
 main {
   margin-top: 4rem;
 }
-a.main {
+main a {
   text-decoration: underline;
 }
 img {
