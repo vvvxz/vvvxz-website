@@ -1,0 +1,57 @@
+<!doctype html>
+<html>
+  <head>
+    <title>vv's site</title>
+    <link rel="stylesheet" href="page.css" />
+    <link rel="stylesheet" href="../uchu.css" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+  </head>
+  <div class="content">
+    <p class="description">Example description</p>
+    <header>
+      <a class="title-name" href="https://vvvxz.dev">
+        ▄▄▄▄&nbsp;▄▄▄&nbsp;▄▄▄▄&nbsp;▄▄▄
+        <br />&nbsp;▀█▄&nbsp;&nbsp;█&nbsp;&nbsp;&nbsp;▀█▄&nbsp;&nbsp;█
+        <br />&nbsp;&nbsp;▀█▄█&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;▀█▄█
+        <br />&nbsp;&nbsp;&nbsp;▀█&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;▀█
+      </a>
+      <h1 class="title">Comparing sorting speeds</h1>
+    </header>
+    <main>
+      <h1 id="infrastructure">Infrastructure</h1>
+
+<p>For my personal process, I used Zed as my code editor and I documented all the methods of building with debug flags, setting up the correct settings, etc. etc. in the <a href="https://github.com/grinnell-csc324-fall-2026/vpn/tree/main/docs/internal" target="_blank">internal docs</a>. The biggest problem I ran into was deployment; to run live tests with new code, we had to push the new code onto the server, and the server had to act as both a test authentication server and a test gateway server. So I had to get really good at sending files over ssh with <code>scp</code>, configuring wireguard keys, and resetting the daemon which runs as a process controlled by systemd, which means I needed to learn how to use systemd commands. It also got to a point where I just wrote a bash script to send files and restart the server.</p>
+
+<pre><code class="language-bash">#!/bin/sh
+set -e
+H=# this is where the ssh creds are
+A=$(ssh $H 'dpkg --print-architecture')
+# use CGO_ENABLED=0 to ensure a fully static binary, and the binary works for any Linux machine with current arch
+CGO_ENABLED=0 GOOS=linux GOARCH=$A go build -o bin/gw/sqrl-gateway ./cmd/sqrl-gateway
+scp bin/gw/sqrl-gateway packaging/gateway/sqrl-gateway.service $H:/tmp/
+ssh -t $H 'sudo install -m 755 /tmp/sqrl-gateway /usr/local/sbin/ &amp;&amp;
+  sudo install -m 644 /tmp/sqrl-gateway.service /etc/systemd/system/ &amp;&amp;
+  sudo systemctl daemon-reload &amp;&amp; sudo systemctl restart sqrl-gateway &amp;&amp;
+  systemctl --no-pager status sqrl-gateway | head -5'
+</code></pre>
+
+<p>I still needed to reconfigure WireGuard keys often, which led me to building an invite system with Claude into the gateway and the client so that configuration could happen faster for me. Now we can generate QR codes and just scan them on the app to add the keys.
+![[Assets/Pasted image 20261214181311.png]]</p>
+
+<h1 id="self-learning">Self-Learning</h1>
+
+<p>I worked on WireGuard. WireGuard is the backbone of our design, and a core dependency. Luckily WireGuard is a very extensible, very small, and very established dependency, so I was very satisfied with using it. The main problem with WireGuard was that it wasn&rsquo;t very easy to find libraries to control it. Plus, as a kernel module, it&rsquo;s not guaranteed to exist in all kernels, and different implementations exist for Android. There&rsquo;s the C library with wgctl, but we wanted to use Rust and I didn&rsquo;t want to have to go through the added work of C bindings in Rust. Once I switched to the Go library, things were a lot easier, and using it on Linux was a breeze. It also meant that we could rely on <code>wireguard-go</code> when the kernel didn&rsquo;t have WireGuard. On Android, there&rsquo;s an official library <code>com.wireguard.android:tunnel</code>, which made things a lot easier.</p>
+
+<h1 id="process">Process</h1>
+
+<p>We used a divide-and-conquer method and tried to divide the work into parts which weren&rsquo;t super dependent on one another. This worked quite well because the frontend and database only had one interface of interaction between the core tools. We worked on separate branches and then chose to do code reviews once merges to main began. Initially we met often, but throughout the semester it began to fall off until the end when we had a final push and met for long periods of time just working. Those periods were the most effective time we had. We also had a Kanban board and and issue tracker but my group favored discussing issues over text so we found ourselves with outdated issues often.</p>
+
+<h1 id="collaboration">Collaboration</h1>
+
+<p>One instance we used to file a bug was with the testing suite on Android. We wanted to make some changes to the UI which removed some settings we decided not to use. Me and Alex looked over the code in-person to make the changes, and I caught a bug before he committed. After that, he <a href="https://github.com/grinnell-csc324-fall-2026/vpn/commit/2bdaac5d02392b8e9a55c23da7bc3fb38c96771f" target="_blank">committed</a> to the frontend branch.</p>
+
+<p>In terms of merging, I filed a pull request and asked Alex and Jake to review <a href="https://github.com/grinnell-csc324-fall-2026/vpn/pull/10" target="_blank">the code I was merging</a>. It was mostly the work that I did on the core. After they accepted when we talked in person and Alex worked on creating a pull request for the frontend. We had some issues figuring out how to fix Git after some merge conflict, so we worked on my laptop to <a href="https://github.com/grinnell-csc324-fall-2026/vpn/pull/11" target="_blank">merge to frontend code</a> on a separate branch. Me and Alex had to work quite a bit to figure out how to combine the work he had with mine so the frontend could connect over IPC, and also creating an Android backend. I also reviewed Jake&rsquo;s <a href="https://github.com/grinnell-csc324-fall-2026/vpn/pull/12" target="_blank">pull request</a> for the backend. I took a brief look to make sure he had a decent amount of tests and that they were passing, and we merged the request in-person. In-person work was the most efficient time we had.</p>
+
+    </main>
+  </div>
+</html>

@@ -1,0 +1,96 @@
+<!doctype html>
+<html>
+  <head>
+    <title>vv's site</title>
+    <link rel="stylesheet" href="page.css" />
+    <link rel="stylesheet" href="../uchu.css" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+  </head>
+  <div class="content">
+    <p class="description">Example description</p>
+    <header>
+      <a class="title-name" href="https://vvvxz.dev">
+        ▄▄▄▄&nbsp;▄▄▄&nbsp;▄▄▄▄&nbsp;▄▄▄
+        <br />&nbsp;▀█▄&nbsp;&nbsp;█&nbsp;&nbsp;&nbsp;▀█▄&nbsp;&nbsp;█
+        <br />&nbsp;&nbsp;▀█▄█&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;▀█▄█
+        <br />&nbsp;&nbsp;&nbsp;▀█&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;▀█
+      </a>
+      <h1 class="title">Comparing sorting speeds</h1>
+    </header>
+    <main>
+      <h1 id="needfinding-and-ideation">Needfinding and Ideation</h1>
+
+<p>We used interviews to determine what types of needs existed. The interviews can be found <a href="https://github.com/grinnell-csc324-fall-2026/vpn/tree/main/docs/interviews" target="_blank">here</a>. During interviews we documented users downloading and running popular VPN apps, checking how they reacted to using each one. We learned that people wanted something simple, accessible, but with features that they had a need for, such as port forwarding. They wanted to be able to install the app, and just press one button for it to start working. We also realized that all our users found privacy o be the most important usage of a VPN. As a result, we generated some ideas for VPN features we wanted to prioritize <a href="https://github.com/grinnell-csc324-fall-2026/vpn/blob/main/docs/features.md" target="_blank">here</a>. Our musts were sane defaults and a quick connection.</p>
+
+<h1 id="prototyping">Prototyping</h1>
+
+<p>After doing so, we decided to work on a prototype design for the app. We used a Claude mockup to show what the app might look like in the ways we wanted it to be simplified for the user and allow the user to go through the app. We realized that we wanted to prioritize connecton information and allow people to immediately connect rather than bother them with settings, which was something people seemed to be rather annoyed by when we asked them to download and run VPN apps like Proton VPN.
+![[Assets/Pasted image 20261214174209.png]]</p>
+
+<h1 id="evaluation">Evaluation</h1>
+
+<p>The design of our study focused on observing practices of target users with our app. We asked our users to try to connect to a server, switch servers and add a port to forward. We asked users to rate the following questions, and we filled out the rating scale ourselves:
+(0 is good, 4 is bad)</p>
+
+<ul>
+<li><strong>Visibility of system status:</strong> Is it immediately obvious whether the VPN is connected? 
+
+<ul>
+<li>Our rating: 0</li>
+</ul></li>
+<li><strong>System versus real world:</strong> Does the interface use terminology that users with no technical knowledge can understand? 
+
+<ul>
+<li>Our rating: 0</li>
+</ul></li>
+<li><strong>User control and freedom:</strong> Can users easily disconnect/switch servers? 
+
+<ul>
+<li>Our rating: 0</li>
+</ul></li>
+<li><strong>Consistency and standards:</strong> Are buttons and terminology consistent? 
+
+<ul>
+<li>Our rating: 0</li>
+</ul></li>
+<li><strong>Error prevention:</strong> Does the application prevent users from selecting unavailable servers or entering invalid data? 
+
+<ul>
+<li>Our rating: 0</li>
+</ul></li>
+<li><strong>Recognition versus recall:</strong> Can users identify available servers and actions _WITHOUT_ remembering instructions? 
+
+<ul>
+<li>Our rating: 0</li>
+</ul></li>
+<li><strong>Flexibility:</strong> Can experienced users quickly connect to their desired settings? Does the service accommodate both new and experienced users? 
+
+<ul>
+<li>Our rating: 0</li>
+</ul></li>
+<li><strong>Aesthetic and minimalist design:</strong> Are advanced settings separated from essential functionality? 
+
+<ul>
+<li>Our rating: 0</li>
+</ul></li>
+<li><strong>Helping users recognize errors:</strong> When a connection fails, does the application clearly communicate that and provide actionable instructions? 
+
+<ul>
+<li>Our rating: 4</li>
+</ul></li>
+<li><strong>Help and documentation:</strong> Can inexperienced users find instructions explaining how to connect to a VPN and configure settings?
+
+<ul>
+<li>Our rating: 2</li>
+</ul></li>
+</ul>
+
+<p>The results were very positive. Users were intuitively able to find what they needed without much problem. We had some users ask for more documentation on more complex parts of the VPN, but overall users were very satisfied with the simplicity of the app. There was only one request to simplify the &ldquo;add a new server&rdquo; menu.</p>
+
+<p>The main issue was the error messages. This was a WIP I had to work on quite a bit, because it&rsquo;s very hard to determine what the issue can be when connectivity issues arise. I tried lots of different ways to properly diagnose the issue, such as 30 second polling, and network change detection on Linux. I even tried to implement a custom captive portal so that the app can detect when you need to sign-in to a network. So far, it only partially works (it&rsquo;s hard to test).</p>
+
+<p>Overall, I think we were on track with our design. In the future, I would continue to tinker with live demos before connecting it to the backend while we could, because a UI often infers a backend API and changing that API can be difficult (especially over IPC).</p>
+
+    </main>
+  </div>
+</html>

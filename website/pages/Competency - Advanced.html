@@ -1,0 +1,93 @@
+<!doctype html>
+<html>
+  <head>
+    <title>vv's site</title>
+    <link rel="stylesheet" href="page.css" />
+    <link rel="stylesheet" href="../uchu.css" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+  </head>
+  <div class="content">
+    <p class="description">Example description</p>
+    <header>
+      <a class="title-name" href="https://vvvxz.dev">
+        ▄▄▄▄&nbsp;▄▄▄&nbsp;▄▄▄▄&nbsp;▄▄▄
+        <br />&nbsp;▀█▄&nbsp;&nbsp;█&nbsp;&nbsp;&nbsp;▀█▄&nbsp;&nbsp;█
+        <br />&nbsp;&nbsp;▀█▄█&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;▀█▄█
+        <br />&nbsp;&nbsp;&nbsp;▀█&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;▀█
+      </a>
+      <h1 class="title">Comparing sorting speeds</h1>
+    </header>
+    <main>
+      <h1 id="advanced-development-domain-specific-architecture">Advanced Development - Domain Specific Architecture</h1>
+
+<p>Because I had to build the API, I took heavy consideration of how I would distribute keys between the gateways and authentication server. The issue was that I wanted any client to be able to connect to any gateway, which would mean that each gateway would need the public key of the client. This public key, however, is expected to change regularly. I didn&rsquo;t want the gateways to be dependent on some API which the auth server would send requests to, because it seemed very unstable to me (gateways could be restarting, internet outages, etc. could mean a client simply can&rsquo;t connect). Instead, I thought about what I was really trying to do: all I wanted was for the client to <em>prove</em> that they have an account. I realized that this could be solved by the auth server if it signed a ticket verifying that the client is allowed to use the gateway. The auth server key would be pinned by the gateway so that the gateway would accept a signature from only that auth server. I thought this was very elegant, because it eliminated all the problems I was worried about and also is cryptographically strong. I did some research and chose to implement a <a href="https://developer.okta.com/blog/2019/10/17/a-thorough-introduction-to-paseto" target="_blank">PASETO</a> which is analogous to a JWT but much more simple. Now the client only has to present a <a href="https://github.com/grinnell-csc324-fall-2026/vpn/blob/main/sqrl-core/internal/paseto/paseto.go" target="_blank">PASETO ticket</a> and their own pub key to the gateway, and if it signed by the auth server and is within a certain time period, than the gateway will register the pub key of the client in their wireguard configuration and forward requests.</p>
+
+<h1 id="advanced-verification-testing-technologies">Advanced Verification - Testing Technologies</h1>
+
+<p>The <a href="https://github.com/grinnell-csc324-fall-2026/vpn/tree/main/sqrl-core/test/e2e" target="_blank">e2e program</a>, which I asked Claude to build, uses Linux network namespaces to build what is essentially a fake network inside the computer, and then runs the compiled sqrl-daemon, sqrl-gateway and sqrl-auth programs. This means that we can simulate the real NAT and firewall rules, routing rules, etc. without actually doing a &ldquo;live test&rdquo;, which was valuable when we couldn&rsquo;t deploy any of the code on the server yet (when we didn&rsquo;t have the server). Claude also added Go&rsquo;s race detector, so that the test would also be checking each program&rsquo;s race conditions.</p>
+
+<p>The program looks for:</p>
+
+<ul>
+<li>signing in</li>
+<li>getting a server list</li>
+<li>registering a device key with a gateway</li>
+<li>bringing up the WireGuard tunnel</li>
+<li>Everything being reset to normal on disconnect/SIGTERM, and after a crash</li>
+<li>correct NAT rules</li>
+<li>clients being unable to reach each other (which was an actual problem the e2e caught)</li>
+<li>port forwarding over TCP and UDP</li>
+</ul>
+
+<p>It did manage to catch issues in the code, and I thought it was very valuable especially when it was hard to run live tests. It also meant that we could turn live events into unit events, so we could prove that the code would operate correctly under certain conditions. However, because Claude built it, I can&rsquo;t personally be confident that the tests are covering all the conditions properly. There were a lot of bugs in the e2e when it was first generated, which made me less confident in its effectiveness. I would definitely use it again for simulated situations like this however.</p>
+
+<h1 id="advanced-design-user-interface-design">Advanced Design - User Interface Design</h1>
+
+<p>Me and Alex worked together on the UI so that we could unify the current working features with the backend (<a href="https://github.com/grsee%20this%20mergeinnell-csc324-fall-2026/vpn/pull/11" target="_blank">see this merge</a>). During this time, we worked on improving the app&rsquo;s layout to adhere to Android foundational guidelines.</p>
+
+<ul>
+<li>Our app now works with system bars.</li>
+<li>Back goes to the previous view</li>
+<li>Home transitions out of the app and to the device&rsquo;s home screen</li>
+<li>Each navigation type reacts appropriately to the keyboard</li>
+</ul>
+
+<p>We also looked at the design guidelines set out by the principles of interaction in class.
+<strong>Discoverability</strong> - the extent to which users can determine the current state of the system and the possible actions they can take.</p>
+
+<ul>
+<li>This is immediately clear in the front page, with a connected status and connection details.</li>
+<li>Location and server are clearly shown</li>
+<li>Connected/not connected</li>
+<li>Current upload/download</li>
+<li>Internals: tunnel address and server endpoint, as well as last handshake
+<strong>Conceptual model</strong> - The users’ understanding of how a system works in relation to how they interact with it.</li>
+<li>Conceptually we design the information as &ldquo;connected&rdquo;/&ldquo;not connected&rdquo;.</li>
+<li>Users know they can be connected to a server and that there are multiple servers.</li>
+<li>Users know their data travels through the server.
+<strong>Affordances</strong> - What an interface offers a user to manipulate the underlying system (reality).</li>
+<li>Only a few interfaces:
+
+<ul>
+<li>The most obvious: connect and disconnect</li>
+<li>Adding servers via scan</li>
+<li>Adding port forwarding and removing</li>
+<li>Adding an auth server (normally pinned, typically ignore)
+<strong>Signifiers</strong> - Cues that an interface offers that suggest functionality to the user.</li>
+</ul></li>
+<li>A hint: &ldquo;Press the button to connect&rdquo;, a glow on hover, a grey connect button and red &ldquo;not connected&rdquo;</li>
+<li>A hint: &ldquo;choose a server&rdquo; which has a glow on hover</li>
+<li>A bright &ldquo;add port&rdquo; and red &ldquo;remove port&rdquo; buttons
+<strong>Mappings</strong> - Relationships between controls and the result on the system.</li>
+<li>A large power button represents whether the VPN is on or off. Green is on, red is off.</li>
+<li>The green dot shows that a server is online.</li>
+<li>Home and settings buttons show that there are only two pages. The symbols represent the page.</li>
+<li>Green dot showing the daemon is running.</li>
+<li>Greyed out shows a feature cannot be used right now.
+<strong>Constraints</strong> - Restrictions on the kinds of interactions that can take place</li>
+<li>We grey out things that can&rsquo;t happen. We remove a lot of functionality that could potentially break the system like terminating the daemon or the interface. Generating keys is automatic. Removing keys is automatic/can&rsquo;t happen manually.</li>
+</ul>
+
+    </main>
+  </div>
+</html>
