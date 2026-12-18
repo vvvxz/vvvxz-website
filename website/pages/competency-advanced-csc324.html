@@ -43,39 +43,47 @@
       <li dir="auto">Home transitions out of the app and to the device's home screen</li>
       <li dir="auto">Each navigation type reacts appropriately to the&nbsp;keyboard</li>
       </ul>
-      <p dir="auto">We also looked at the design guidelines set out by the principles of interaction in class.<br>
+      <p dir="auto">We also looked at the design guidelines set out by the principles of interaction in class:<br>
       <strong>Discoverability</strong> - the extent to which users can determine the current state of the system and the possible actions they can take. </p>
       <ul>
       <li dir="auto">This is immediately clear in the front page, with a connected status and connection details.</li>
-      <li dir="auto">Location and server are clearly shown</li>
       <li dir="auto">Connected/not connected</li>
       <li dir="auto">Current upload/download</li>
-      <li dir="auto">Internals: tunnel address and server endpoint, as well as last handshake<br>
-      <strong>Conceptual model</strong> - The users’ understanding of how a system works in relation to how they interact with it. </li>
+      <li dir="auto">Internals: tunnel address and server endpoint, as well as last handshake<br></li>
+      </ul>
+      <p><strong>Conceptual model</strong> - The users’ understanding of how a system works in relation to how they interact with it.</p>
+      <ul>
       <li dir="auto">Conceptually we design the information as "connected"/"not connected".</li>
       <li dir="auto">Users know they can be connected to a server and that there are multiple servers.</li>
-      <li dir="auto">Users know their data travels through the server.<br>
-      <strong>Affordances</strong> - What an interface offers a user to manipulate the underlying system (reality). </li>
+      <li dir="auto">Users know their data travels through the server.<br></li>
+      </ul>
+      <p><strong>Affordances</strong> - What an interface offers a user to manipulate the underlying system (reality). </p>
+      <ul>
       <li dir="auto">Only a few interfaces:
       <ul>
       <li dir="auto">The most obvious: connect and disconnect</li>
       <li dir="auto">Adding servers via scan</li>
       <li dir="auto">Adding port forwarding and removing</li>
-      <li dir="auto">Adding an auth server (normally pinned, typically ignore)<br>
-      <strong>Signifiers</strong> - Cues that an interface offers that suggest functionality to the user. </li>
+      <li dir="auto">Adding an auth server (normally pinned, typically ignore)<br></li>
       </ul>
-      </li>
-      <li dir="auto">A hint: "Press the button to connect", a glow on hover, a grey connect button and red "not connected"</li>
-      <li dir="auto">A hint: "choose a server" which has a glow on hover</li>
-      <li dir="auto">A bright "add port" and red "remove port" buttons<br>
-      <strong>Mappings</strong> - Relationships between controls and the result on the system. </li>
-      <li dir="auto">A large power button represents whether the VPN is on or off. Green is on, red is off. </li>
-      <li dir="auto">The green dot shows that a server is online. </li>
-      <li dir="auto">Home and settings buttons show that there are only two pages. The symbols represent the page.</li>
-      <li dir="auto">Green dot showing the daemon is running. </li>
-      <li dir="auto">Greyed out shows a feature cannot be used right now.<br>
-      <strong>Constraints</strong> - Restrictions on the kinds of interactions that can take place</li>
-      <li dir="auto">We grey out things that can't happen. We remove a lot of functionality that could potentially break the system like terminating the daemon or the interface. Generating keys is automatic. Removing keys is automatic/can't happen manually.</li>
+      </ul>
+      <p><strong>Signifiers</strong> - Cues that an interface offers that suggest functionality to the user.</p>
+      <ul>
+        <li dir="auto">A hint: "Press the button to connect", a glow on hover, a grey connect button and red "not connected"</li>
+        <li dir="auto">A hint: "choose a server" which has a glow on hover</li>
+        <li dir="auto">A bright "add port" and red "remove port" buttons<br></li>
+      </ul>
+      <p><strong>Mappings</strong> - Relationships between controls and the result on the system.</p>
+      <ul>
+        <li dir="auto">A large power button represents whether the VPN is on or off. Green is on, red is off. </li>
+        <li dir="auto">The green dot shows that a server is online. </li>
+        <li dir="auto">Home and settings buttons show that there are only two pages. The symbols represent the page.</li>
+        <li dir="auto">Green dot showing the daemon is running. </li>
+        <li dir="auto">Greyed out shows a feature cannot be used right now.<br></li>
+      </ul>
+      <p><strong>Constraints</strong> - Restrictions on the kinds of interactions that can take place</p>
+      <ul>
+        <li dir="auto">We grey out things that can't happen. We remove a lot of functionality that could potentially break the system like terminating the daemon or the interface. Generating keys is automatic. Removing keys is automatic/can't happen manually.</li>
       </ul>
       <h1 data-heading="Quality" dir="auto">Quality</h1>
       <p dir="auto">There are some positive parts of the codebase and some negative parts. We have quite a stringent testing regime which is pretty accessible. Our documentation is also very strong; we have diagrams, descriptions, and more for each type of user. We have guides for each sub module of the code, as well as gudes for deploying each part of the codebase. In addition, our security design ia pretty strong as we have implemened a post-quantum scheme and a very strong security architecture. At the same time, we have some flaws: the client logic is duplicated in Linux and Android (not unified) and we don't have the most support for updating deployed servers or general maintenance.</p>
