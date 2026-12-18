@@ -4,6 +4,7 @@
     <link rel="icon" href="/favicon.png" type="image/png" />
     <link rel="stylesheet" href="page.css">
     <link rel="stylesheet" href="../uchu.css">
+    <link rel="stylesheet" href="code.css" />
     <meta name="viewport" content="width=device-width, initial-scale=1">
   </head>
   <body><div class="content">
@@ -76,21 +77,21 @@
 <p>An ISA gives you the ability to perform actions on the CPU, such as add, subtract, bitshift, loop code, and more. These instructions are the building blocks of your code; it is what the C program you wrote gets translated to during compilation.</p>
 <p><em>Yes, this is what assembly code is. We are about to briefly look at some. I promise this is not scary.</em></p>
 <p>This is what 32-bit ARM instructions look like for a single function which increments a variable by 1:</p>
-<pre><code class="language-c">int increment(int num) {
-    return num + 1;
-}
+<pre class="language-c"><code class="language-c is-loaded"><span class="token keyword">int</span> <span class="token function">increment</span><span class="token punctuation">(</span><span class="token keyword">int</span> num<span class="token punctuation">)</span> <span class="token punctuation">{</span>
+    <span class="token keyword">return</span> num <span class="token operator">+</span> <span class="token number">1</span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span>
 </code></pre>
-<pre><code>increment(int):
-    str     fp, [sp, #-4]!
-    add     fp, sp, #0
-    sub     sp, sp, #12
-    str     r0, [fp, #-8]
-    ldr     r3, [fp, #-8]
-    add     r3, r3, #1
-    mov     r0, r3
-    add     sp, fp, #0
-    ldr     fp, [sp], #4
-    bx      lr
+<pre class="language-arm-asm"><code class="language-arm-asm is-loaded">increment<span class="token punctuation">(</span>int<span class="token punctuation">)</span>:
+    str     fp<span class="token punctuation">,</span> <span class="token punctuation">[</span>sp<span class="token punctuation">,</span> <span class="token operator">#</span><span class="token operator">-</span><span class="token number">4</span><span class="token punctuation">]</span><span class="token operator">!</span>
+    add     fp<span class="token punctuation">,</span> sp<span class="token punctuation">,</span> <span class="token operator">#</span><span class="token number">0</span>
+    sub     sp<span class="token punctuation">,</span> sp<span class="token punctuation">,</span> <span class="token operator">#</span><span class="token number">12</span>
+    str     <span class="token register symbol">r0</span><span class="token punctuation">,</span> <span class="token punctuation">[</span>fp<span class="token punctuation">,</span> <span class="token operator">#</span><span class="token operator">-</span><span class="token number">8</span><span class="token punctuation">]</span>
+    ldr     <span class="token register symbol">r3</span><span class="token punctuation">,</span> <span class="token punctuation">[</span>fp<span class="token punctuation">,</span> <span class="token operator">#</span><span class="token operator">-</span><span class="token number">8</span><span class="token punctuation">]</span>
+    add     <span class="token register symbol">r3</span><span class="token punctuation">,</span> <span class="token register symbol">r3</span><span class="token punctuation">,</span> <span class="token operator">#</span><span class="token number">1</span>
+    mov     <span class="token register symbol">r0</span><span class="token punctuation">,</span> <span class="token register symbol">r3</span>
+    add     sp<span class="token punctuation">,</span> fp<span class="token punctuation">,</span> <span class="token operator">#</span><span class="token number">0</span>
+    ldr     fp<span class="token punctuation">,</span> <span class="token punctuation">[</span>sp<span class="token punctuation">]</span><span class="token punctuation">,</span> <span class="token operator">#</span><span class="token number">4</span>
+    bx      <span class="token register symbol">lr</span>
 </code></pre>
 <p><a href="https://godbolt.org/z/qa5h7z4Yq">Godbolt</a></p>
 <p>It looks like a lot, and that's because it's doing what C does for you in the background: adding the <code>num</code> onto the stack, returning the <code>num + 1</code> value, and removing itself from the stack.</p>

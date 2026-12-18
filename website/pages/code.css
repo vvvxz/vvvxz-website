@@ -1,0 +1,113 @@
+/*syntax highlighting for Prism-generated code blocks*/
+
+/*Light mode*/
+:root {
+  --code-bg:     var(--uchu-light-gray);
+  --code-fg:     var(--uchu-yin);
+  --code-border: var(--uchu-gray);
+
+  /* uchu's dark-* shades, nudged toward yin for readable contrast on light gray */
+  --hl-comment:  color-mix(in oklch, var(--uchu-dark-gray)   60%, var(--uchu-yin));
+  --hl-punct:    color-mix(in oklch, var(--uchu-dark-gray)   40%, var(--uchu-yin));
+  --hl-keyword:  var(--uchu-dark-purple);
+  --hl-function: var(--uchu-dark-blue);
+  --hl-class:    color-mix(in oklch, var(--uchu-dark-orange) 75%, var(--uchu-yin));
+  --hl-string:   color-mix(in oklch, var(--uchu-dark-green)  65%, var(--uchu-yin));
+  --hl-number:   color-mix(in oklch, var(--uchu-dark-orange) 75%, var(--uchu-yin));
+  --hl-constant: var(--uchu-dark-red);
+  --hl-variable: color-mix(in oklch, var(--uchu-dark-green)  65%, var(--uchu-yin));
+  --hl-param:    color-mix(in oklch, var(--uchu-dark-pink)   60%, var(--uchu-yin));
+  --hl-tag:      var(--uchu-dark-red);
+  --hl-operator: var(--uchu-dark-red);
+  --hl-regex:    color-mix(in oklch, var(--uchu-dark-pink)   60%, var(--uchu-yin));
+}
+
+/*Dark mode*/
+@media (prefers-color-scheme: dark) {
+  :root {
+    --code-bg:     var(--uchu-yin);
+    --code-fg:     var(--uchu-light-gray);
+    --code-border: color-mix(in oklch, var(--uchu-yin), var(--uchu-dark-gray) 30%);
+
+    --hl-comment:  var(--uchu-dark-gray);
+    --hl-punct:    var(--uchu-gray);
+    --hl-keyword:  var(--uchu-light-purple);
+    --hl-function: var(--uchu-light-blue);
+    --hl-class:    var(--uchu-yellow);
+    --hl-string:   var(--uchu-green);
+    --hl-number:   var(--uchu-orange);
+    --hl-constant: var(--uchu-light-red);
+    --hl-variable: var(--uchu-green);
+    --hl-param:    var(--uchu-pink);
+    --hl-tag:      var(--uchu-light-red);
+    --hl-operator: var(--uchu-light-red);
+    --hl-regex:    var(--uchu-pink);
+  }
+}
+
+/*Block*/
+pre[class*="language-"] {
+  background: var(--code-bg);
+  color: var(--code-fg);
+  /*border: 1px solid var(--code-border);*/
+  border-radius: 3px;
+  padding: 1rem 1rem 0rem 1rem;
+  margin: 1em 0;
+  overflow: auto;
+  font-size: 14px;
+  tab-size: 2;
+}
+
+pre[class*="language-"] > code {
+  font: inherit;
+  white-space: pre;
+}
+
+/*Tokens*/
+.token.comment,
+.token.prolog,
+.token.doctype,
+.token.cdata                 { color: var(--hl-comment); font-style: italic; }
+
+.token.punctuation           { color: var(--hl-punct); }
+
+.token.operator,
+.token.url                   { color: var(--hl-operator); }
+
+.token.keyword,
+.token.atrule,
+.token.builtin               { color: var(--hl-keyword); }
+
+.token.function              { color: var(--hl-function); }
+
+.token.class-name,
+.token.decorator,
+.token.attr-name             { color: var(--hl-class); }
+
+.token.string,
+.token.char,
+.token.attr-value            { color: var(--hl-string); }
+
+.token.number                { color: var(--hl-number); }
+
+.token.boolean,
+.token.constant,
+.token.symbol                { color: var(--hl-constant); }
+
+.token.property,
+.token.selector,
+.token.tag                   { color: var(--hl-tag); }
+
+.token.variable              { color: var(--hl-variable); }
+
+.token.regex                 { color: var(--hl-regex); }
+
+.token.important,
+.token.shebang               { color: var(--hl-operator); font-weight: 600; }
+
+.token.bold                  { font-weight: 700; }
+.token.italic                { font-style: italic; }
+
+/*Bash flags and assignments (declared last so they win)*/
+.token.parameter.variable    { color: var(--hl-param); }
+.token.builtin.class-name    { color: var(--hl-keyword); font-weight: 600; }
