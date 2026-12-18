@@ -1,0 +1,58 @@
+<!doctype html>
+<html>
+  <head>
+    <title>Verification Competency CSC-324</title>
+    <link rel="stylesheet" href="page.css" />
+    <link rel="stylesheet" href="../uchu.css" />
+    <link rel="stylesheet" href="code.css" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+  </head>
+  <div class="content">
+    <p class="description">CSC-324</p>
+    <header>
+      <a class="title-name" href="https://vvvxz.dev">
+        ▄▄▄▄&nbsp;▄▄▄&nbsp;▄▄▄▄&nbsp;▄▄▄
+        <br />&nbsp;▀█▄&nbsp;&nbsp;█&nbsp;&nbsp;&nbsp;▀█▄&nbsp;&nbsp;█
+        <br />&nbsp;&nbsp;▀█▄█&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;▀█▄█
+        <br />&nbsp;&nbsp;&nbsp;▀█&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;▀█
+      </a>
+      <h1 class="title">Verification Competencies for SQrL VPN</h1>
+    </header>
+    <main>
+      <h1 data-heading="Testing Strategies" dir="auto">Testing Strategies</h1>
+      <p dir="auto">To make the most of the Claude subscription and out of pure curiosity, I asked Claude to build as much testing infrastructure as possible. I was pretty impressed. With some direction, I told Claude to build different types of tests for the daemon, auth server, and gateway: typical Go unit tests, then those same tests with Go's race condition detector, a fuzzing suite, and a python script which simluates a full client-server connection, which is the end-to-end (e2e) script. Clause separated a set of tests apart from these three because they required root permissions, and also built "cross-language vectors" </p>
+      <p dir="auto">Running <code>go tool cover</code> where the coverage profile is purely the Go unit tests, the result is:</p>
+      <pre class="language-output"><code class="language-output is-loaded">ok  	api	        	      coverage: 96.4% of statements
+      ok  	authserver		      coverage: 88.3% of statements
+      ok  	client	    	      coverage: 85.1% of statements
+      ok  	client/daemon		    coverage: 89.6% of statements
+      ok  	client/dnsconfig		coverage: 84.4% of statements
+      ok  	client/netns		    coverage: 7.6% of statements
+      ok  	client/rtnl	      	coverage: 61.6% of statements
+      ok  	client/tunnel	    	coverage: 4.0% of statements
+      ok  	client/wgconf		    coverage: 98.8% of statements
+	cmd/devcert		        coverage: 0.0% of statements
+      ok  	cmd/sqrl-auth		    coverage: 23.0% of statements
+      ok  	cmd/sqrl-daemon	   	coverage: 30.5% of statements
+      ok  	cmd/sqrl-gateway		coverage: 60.9% of statements
+      ok  	cmd/sqrlctl	      	coverage: 89.1% of statements
+      ok  	gateway		          coverage: 74.7% of statements
+      ok  	gateway/dnsresolver	coverage: 89.8% of statements
+      ok  	internal/httpx		  coverage: 89.0% of statements
+      ok  	internal/logwriter	coverage: 100.0% of statements
+	internal/nstest		    coverage: 0.0% of statements
+      ok  	internal/paseto		  coverage: 97.6% of statements
+      ok  	internal/qr		      coverage: 100.0% of statements
+      ok  	ipc		              coverage: 92.7% of statements
+      ok  	registration		    coverage: 91.8% of statements
+	test/e2e/e2etool		    coverage: 0.0% of statements
+      ok  	trust	            	coverage: 86.7% of statements
+
+      total:												(statements)		73.2%
+      </code></pre>
+      <p dir="auto">Of course, this doesn't cover the e2e when it is run as well, but it's a general idea of the coverage percent per package. Because a lot of the code depends on e2e testing (it is network-related), a lot of the coverage isn't very high. It's not possible to cover parts of the code which depend on network tools.</p>
+      <h1 data-heading="Testing Infrastructure" dir="auto">Testing Infrastructure</h1>
+      <p dir="auto">We use a Makefile to run our tests. Running <code>make test</code> will run all the Go tests, including fuzzing. Privileged tests need <code>sudo</code>. The e2e program runs with <code>make e2e</code>. We added <a href="https://github.com/grinnell-csc324-fall-2026/vpn/tree/main/.github/workflows" class="external-link" rel="noopener nofollow" aria-label="https://github.com/grinnell-csc324-fall-2026/vpn/tree/main/.github/workflows" data-tooltip-position="top" target="_blank">workflows</a> in GitHub which run for the Andoird app, the database, and the backend. All of the tests run on GitHub servers, which was a mild problem initially because GitHub servers don't have WireGuard. We also have a special workflow for releases which builds the debs and apk files.</p>
+      <p dir="auto">The most severe bug caught by our testing was when DNS fails on the Android app. It was only caught in the <a href="https://github.com/grinnell-csc324-fall-2026/vpn/blob/main/sqrl-android/core/src/test/kotlin/moe/sqrl/app/engine/LiveServersTest.kt" class="external-link" rel="noopener nofollow" aria-label="https://github.com/grinnell-csc324-fall-2026/vpn/blob/main/sqrl-android/core/src/test/kotlin/moe/sqrl/app/engine/LiveServersTest.kt" data-tooltip-position="top" target="_blank">live test with a constructed gateway server.</a> The problem was that since DNS is through the tunnel, if the tunnel breaks, then the app will try to reach out to the gateway server outside the tunnel on the status/registration API. But since that API uses TLS, it requires a domain name, which we built a fallback for. But when testing, we noticed that when the connection is made to an IP address and the certificate lists that IP, the library treats the identity as already checked and never calls a hostname check. Since the check never ran, the hostname was never checked at all. This is because we assumed that the Java TLS library would check it, but it never does. This would be a free MITM attack for anyone impersonating the server.</p>    </main>
+  </div>
+</html>
